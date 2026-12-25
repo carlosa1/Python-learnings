@@ -1,126 +1,46 @@
-# 1. მოცემულია ტექსტი:
-# sentence = "Python is an interesting programming language"
+# 1. დაწერეთ პროგრამა, რომელიც მომხმარებელს შეეკითხება რიცხვს და გამოითვლის ამ რიცხვის ფაქტორიალს, შეგახსენებთ რომ ფაქტორიალი 
+# არის ამ რიცხვის ნამრავლი ყველა მთელ რიცხვზე 1-მდე, ანუ 5-ის ფაქტორიალი არის 5 X 4 X 3 X 2 X 1 (დაწერეთ for ლუპის გამოყენებით)
+                                                                                                            
+number = int(input("შეიყვანეთ რიცხვი: "))
+factorial = 1   
+for i in range(1, number + 1):
+    factorial *= i    
+print(f"{number}-ის ფაქტორიალი არის: {factorial}")          
 
-# შეასრულეთ შემდეგი მოქმედებები:
-# 1. დაბეჭდეთ სტრინგის სრული სიგრძე.
-# 2. დაბეჭდეთ პირველი 10 სიმბოლო.
-# 3. დაბეჭდეთ ბოლო 10 სიმბოლო.
-# 4. შეცვალეთ interesting სიტყვით powerful.
-# 5. დაბეჭდეთ მიღებული ტექსტი მთლიანად დიდი ასოებით.
-# 6. დაბეჭდეთ მიღებული ტექსტი მთლიანად პატარა ასოებით.
+# 2. დაწერეთ გამრავლების ტაბულა ციკლების გამოყენებით, მაგალითად ასეთი სახით:
+# 1 * 1 = 1
+# 1 * 2 = 2
+# 1 * 3 = 3
+# .........
+# 9 * 7 = 63
+# 9 * 8 = 72
+# 9 * 9 = 81
 
-# sentence = "Python is an interesting programming language"
-# # 1
-# print(len(sentence))
-# # 2
-# print(sentence[:10])
-# # 3
-# print(sentence[-10:])
-# # 4
-# sentence = sentence.replace("interesting", "powerful")
-# print(sentence)
-# # 5
-# print(sentence.upper())
-# # 6
-# print(sentence.lower())
+for i in range(1, 10):
+    for j in range(1, 10):
+        print(f"{i} * {j} = {i * j}")
 
 
-# # 2. შექმენით შემდეგი ცვლადები(შემოაყვანინეთ მომხმარებელს):
-# # - name
-# # - surname
-# # - age
-# # - city
-# # - favorite_language
-# # - hobby
+# 3. ჩავთვალოთ რომ გვაქვს აპარატი, რომელშიც უნდა გადავიხადოთ რაღაც სერვისის გადასახადი, რომლის ღირებულებაც არის 50 ლარი,
+# ხოლო აპარატი იღებს მხოლოდ 5, 10 და 20 ლარიან კუპიურებს და გვიბრუნებს ასევე ხურდას.
 
-# # თქვენი ცვლადების გამოყენებით დაბეჭდეთ ქვემოთ მოცემული ფორმატის მსგავსი ტექსტი:
-# # ========== MY PROFILE ==========
+# დაწერეთ პროგრამა, რომელიც ბეჭდავს გადასახადი თანხის ოდენობას, შემდეგ მომხმარებელს სთხოვს მოათავსოს კუპიურა, თუ კუპიურა არ არის ვალიდური,
+# დაბეჭდოს რომ შეიტანოს ვალიდური კუპიურა. თუ კუპიურა ვალიდურია, დაბეჭდოს რაც დარჩა გადასახდელი თანხა და კვლავ სთხოვოს მომხმარებელს კუპიურის 
+# მოთავსება, მანამ სანამ, გადასახდელი თანხა არ განულდება. ბოლოს კი დაუწეროს რამდენი ეკუთვნის ხურდა. ანუ ბოლო იტერაციაზე თუ დარჩენილია 
+# მაგალითად გადასახდელი თანხა 10 ლარი და მომხმარებელი შეიტანს 20 ლარიანს, დაუწეროს რომ ეკუთვნის 10 ლარი ხურდა.
+gadasaxdeli = 50
+print("გადასახდელი თანხაა:", gadasaxdeli, "ლარი")
 
-# # Name: Giorgi Beridze
-# # Age: 22
-# # City: Tbilisi
-# # Favorite programming language: Python
-# # Hobby: Reading books
+while gadasaxdeli > 0:
+    kupiura = input("მოათავსეთ კუპიურა (5, 10, 20): ")
 
-# # ================================
+    if kupiura == "5" or kupiura == "10" or kupiura == "20":
+        gadasaxdeli = gadasaxdeli - int(kupiura)
 
-
-# # name = input("Your name: ")
-# # surname = input("Your surname: ")
-# # age = input("Your age: ")
-# # city = input("Your city: ")
-# # favorite_language = input("Your favorite programming language: ")
-# # hobby = input("Your hobby: ")
-
-
-# # print("========== MY PROFILE ==========")
-# # print("Name:", name, surname)
-# # print("Age:", age)
-# # print("City:", city)
-# # print("Favorite programming language:", favorite_language)
-# # print("Hobby:", hobby)
-# # print("================================")
-
-
-
-
-
-
-
-# Task 4
-# 1. დაწერეთ პროგრამა რომელიც მომხმარებელს ჰკითხავს წონას(კგ) და სიმაღლეს(მ), შეყვანილი მონაცემების 
-# საფუძველზე გამოითვლის BMI-ს(Body Mass Index). ფორმულა: წონა გაყოფილი სიმაღლის კვადრატზე
-# თუ BMI ნაკლებია 19-ზე, გამოიტანეთ ინფო რომ ის არის underweight
-# თუ BMI არის 19 და 25 შორის, გამოიტანეთ ინფო რომ ის არის normalweight
-# თუ BMI მეტია 25-ზე, გამოიტანეთ ინფო რომ ის არის overweight
-
-
-weight = float(input("Enter your weight in kg "))
-height = float(input("Enter your height in m "))
-bmi = weight / (height ** 2)
-print("Your BMI is:", bmi)  
-if bmi < 19:
-    print("You are underweight")
-elif 19 <= bmi <= 25:
-    print("You have a normal weight")
-elif 25 < bmi <= 30:
-    print("You're on the edge. time to start exercising and eating healthy")
-else:
-    print("You are overweight")
-
-# 2. დაწერეთ კალკულატორის პროგრამა, რომელიც მომხმარებელს შეეკითხება ორ რიცხვს და არითმეტიკულ ოპერატორს,
-# შესაბამისი ოპერატორის საფუძველზე გამოითვლის ამ ორი რიცხვის შედეგს.
-
-num1 = float(input("Enter first number: "))
-num2 = float(input("Enter second number: "))
-operator = input("Enter operator (+, -, *, /): ")
-
-if operator == "+":
-    result = num1 + num2
-elif operator == "-":
-    result = num1 - num2
-elif operator == "*":
-    result = num1 * num2
-elif operator == "/":
-    result = num1 / num2
-
-print("Result:", result)
-
-
-# 3. დაწერეთ პროგრამა, რომელიც მომხმარებელს შეეკითხება 3 რიცხვს, ჯერ შეამოწმეთ ეს რიცხვები არ უდრიდეს ერთმანეთს,
-# თუ რომელიმე ორი ერთმანეთს უდრის, დაპრინტეთ რომ შეიყვანოს განსხვავებული რიცხვები. თუ რიცხვები განსხვავებულია, 
-# იპოვეთ ყველაზე დიდი რიცხვი. არ გამოიყენოთ max ფუნქცია!
-
-num1 = float(input("Enter first number: "))
-num2 = float(input("Enter second number: "))
-num3 = float(input("Enter third number: "))
-
-if num1 == num2 or num1 == num3 or num2 == num3:
-    print("Please enter different numbers.")
-else:
-    if num1 >= num2 and num1 >= num3:
-        print("The largest number is:", num1)
-    elif num2 >= num1 and num2 >= num3:
-        print("The largest number is:", num2)
+        if gadasaxdeli > 0:
+            print("დარჩა გადასახდელი:", gadasaxdeli, "ლარი")
     else:
-        print("The largest number is:", num3)       
+        print("გთხოვთ, შეიტანოთ ვალიდური კუპიურა")
+
+xurda = -gadasaxdeli
+print("გადახდა დასრულებულია. თქვენი ხურდაა:", xurda, "ლარი")
